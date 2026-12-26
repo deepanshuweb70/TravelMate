@@ -8,7 +8,11 @@ The production build and ESLint also passed. These checks do not cover every sta
 
 ## Performance
 
-The map and its styles are loaded only when the map view is opened. Destination card images use native lazy loading. Images are bundled locally, so the discovery page does not depend on a photo service. Vite produces minified assets and separates the map chunk.
+The map and its styles are loaded only when the map view is opened. Destination card images use native lazy loading. Locally bundled WebP images and responsive hero sources reduce image transfer. The hero has high fetch priority. Vite produces minified assets and separates the map chunk.
+
+## Production Lighthouse check
+
+On December 26, 2026, Lighthouse 13.9.1 tested the production homepage using its mobile preset. Performance scored 93/100 and accessibility scored 100/100. First Contentful Paint was 1.5 s, Largest Contentful Paint was 3.0 s, Total Blocking Time was 50 ms, and Cumulative Layout Shift was 0. The previous mobile run scored 67 and 98 respectively. Scores vary by run and network conditions.
 
 ## Accessibility
 
@@ -16,4 +20,4 @@ Controls have visible labels or accessible names, interactive elements support k
 
 ## Manual review
 
-For a release, check the calendar and booking flow with a keyboard and screen reader, review contrast in both themes, and run a browser accessibility audit and Lighthouse on the deployed site. Automated flow checks do not establish complete accessibility compliance.
+Keyboard smoke checks verified the skip link, calendar Escape behavior, and progression through hotel and payment review. Chrome's accessibility tree exposed booking labels and controls. Actual VoiceOver testing and a full manual contrast review remain outstanding. Automated flow checks do not establish complete accessibility compliance.
