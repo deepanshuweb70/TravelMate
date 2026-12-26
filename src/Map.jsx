@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
+import { MapContainer, TileLayer, Marker, Popup, Tooltip, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 
@@ -17,6 +17,7 @@ export default function DestinationMap({ items, selected, onSelect }) {
   return <MapContainer className="destination-map" center={[40, 15]} zoom={3} scrollWheelZoom={false}>
     <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"/>
     {items.map(d => <Marker key={d.id} position={d.coordinates} title={d.name} alt={d.name} icon={L.divIcon({ className: 'map-marker', html: '<span>●</span>', iconSize: [30,30], iconAnchor: [15,15] })} eventHandlers={{ click: () => onSelect(d) }}>
+      <Tooltip direction="top" offset={[0, -12]}>{d.name} · {d.country}</Tooltip>
       <Popup><strong>{d.name}</strong><br/>{d.country}</Popup>
     </Marker>)}
     <FitMap items={items} selected={selected}/>

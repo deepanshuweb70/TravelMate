@@ -134,6 +134,7 @@ h1,h2,h3,p { margin: 0; }
 .map-layout { display: grid; grid-template-columns: 1fr 270px; gap: 16px; }
 .destination-map { height: 480px; border-radius: 15px; border: 1px solid var(--border); z-index: 1; }
 .map-marker { background: var(--accent); color: white; border: 2px solid white; border-radius: 50%; text-align: center; line-height: 25px; box-shadow: 0 2px 6px #0005; }
+.leaflet-tooltip { font-family: inherit; font-size: 13px; font-weight: 600; }
 .map-list { overflow-y: auto; max-height: 480px; }
 .map-item { display: flex; align-items: center; border-bottom: 1px solid var(--border); padding: 4px; }
 .map-item.active { background: var(--soft); border-radius: 8px; }
