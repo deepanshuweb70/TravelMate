@@ -56,4 +56,6 @@ test('calendar selects a range and map markers select destinations', async ({ pa
   await page.getByRole('button', { name: /Map view/ }).click();
   await page.getByRole('button', { name: /Lake Como Italy/ }).click();
   await expect(page.locator('.map-item.active')).toContainText('Lake Como');
+  await page.locator('.map-marker[title="Lake Como"]').hover();
+  await expect(page.getByRole('tooltip')).toContainText('Lake Como');
 });
