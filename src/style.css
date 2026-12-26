@@ -37,7 +37,9 @@ h1,h2,h3,p { margin: 0; }
 .theme-btn { border: 1px solid var(--border); }
 .header-trip { border: 1px solid var(--border); border-radius: 11px; padding: 10px 14px; font-size: 14px; font-weight: 650; }
 .hero { height: 510px; position: relative; isolation: isolate; z-index: 10; background: #354a43; color: white; }
-.hero-photo { position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(90deg, rgba(15,30,28,.76) 0%, rgba(17,32,30,.49) 38%, rgba(17,32,30,.08) 76%), linear-gradient(0deg, rgba(15,30,28,.24), transparent 45%), url('/images/italian-coast.jpg'); background-size: cover; background-position: center 52%; }
+.hero-photo { position: absolute; inset: 0; z-index: -1; }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(15,30,28,.76) 0%, rgba(17,32,30,.49) 38%, rgba(17,32,30,.08) 76%), linear-gradient(0deg, rgba(15,30,28,.24), transparent 45%); }
 .hero-content { padding-top: 77px; }
 .eyebrow { display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 750; letter-spacing: 2px; text-transform: uppercase; }
 .eyebrow-line { width: 25px; height: 2px; background: currentColor; border-radius: 2px; }
@@ -221,7 +223,7 @@ h1,h2,h3,p { margin: 0; }
   .main-nav a { padding: 13px 0 10px; font-size: 14px; }
   .header-actions { gap: 4px; }
   .hero { height: auto; padding-bottom: 22px; }
-  .hero-photo { background-position: 58% center; }
+  .hero-photo img { object-position: 58% 52%; }
   .hero-content { padding-top: 48px; padding-bottom: 30px; }
   .hero h1 { font-size: clamp(41px, 10vw, 60px); }
   .hero-content p { font-size: 15px; max-width: 340px; margin-top: 13px; }

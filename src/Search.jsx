@@ -67,7 +67,7 @@ export function SearchBar({ onSearch, initial, t }) {
       </div>
       {open === 'destination' && <div className="popover suggestions">
         <span className="popover-label">{t('Suggested destinations')}</span>
-        {matches.length ? matches.map(d => <button type="button" key={d.id} onClick={() => { update('destination', d.name); setOpen('dates'); }}><img src={d.image} alt=""/><span><strong>{d.name}</strong><small>{d.country}</small></span></button>) : <p className="popover-hint">No matching destinations.</p>}
+        {matches.length ? matches.map(d => <button type="button" key={d.id} onClick={() => { update('destination', d.name); setOpen('dates'); }}><img src={d.image} width="46" height="39" alt=""/><span><strong>{d.name}</strong><small>{d.country}</small></span></button>) : <p className="popover-hint">No matching destinations.</p>}
         {!form.destination && <button type="button" onClick={() => { update('destination','All destinations'); setOpen(''); }}>{t('Explore all destinations')}</button>}
       </div>}
     </div>

@@ -41,7 +41,7 @@ function Card({ d, index = 0 }) {
   const reduced = useReducedMotion();
   return <motion.article className="destination-card" initial={reduced ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .35, delay: Math.min(index, 5) * .045 }}>
     <div className="card-image">
-      <Link to={'/destination/' + d.id} aria-label={'View ' + d.name}><img src={d.image} alt={d.name + ', ' + d.country} loading="lazy"/></Link>
+      <Link to={'/destination/' + d.id} aria-label={'View ' + d.name}><img src={d.image} width={d.imageWidth} height={d.imageHeight} alt={d.name + ', ' + d.country} loading="lazy"/></Link>
       <span className="type-badge">{d.type}</span>
       <button className={'heart-btn ' + (saved ? 'is-saved' : '')} aria-label={(saved ? 'Remove saved ' : 'Save ') + d.name} aria-pressed={saved} onClick={() => toggle(d.id)}><Heart size={19} fill={saved ? 'currentColor' : 'none'}/></button>
     </div>
@@ -57,9 +57,14 @@ function Home() {
   const t = useT();
   const navigate = useNavigate();
   const search = f => navigate('/explore?destination=' + encodeURIComponent(f.destination));
-  return <>
+  return <main>
     <section className="hero">
-      <div className="hero-photo"/>
+      <div className="hero-photo" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 680px)" srcSet="/images/hero-coast-mobile.webp"/>
+          <img src="/images/hero-coast-1440.webp" srcSet="/images/hero-coast-800.webp 800w, /images/hero-coast-1440.webp 1440w, /images/hero-coast-2000.webp 2000w" sizes="100vw" width="1440" height="533" alt="" fetchPriority="high"/>
+        </picture>
+      </div>
       <div className="hero-content page-width">
         <div className="eyebrow hero-eyebrow"><span className="eyebrow-line"/>{t('Curated travel experiences')}</div>
         <h1>{t('Your next escape,')}<br/><em>{t('beautifully planned.')}</em></h1>
@@ -76,7 +81,7 @@ function Home() {
       </div>
       <div className="card-grid">{destinations.slice(0,4).map((d,i) => <Card d={d} index={i} key={d.id}/>)}</div>
     </section>
-  </>;
+  </main>;
 }
 
 function Explore() {
@@ -112,7 +117,7 @@ function Explore() {
     {!items.length ? <div className="empty-state"><MapPin/><h2>No destinations found</h2><p>Try another destination or category.</p><button className="outline-btn" onClick={() => { setType('All'); navigate('/explore'); }}>Clear filters</button></div> :
       view === 'grid' ? <div className="card-grid">{items.map((d,i) => <Card d={d} index={i} key={d.id}/>)}</div> :
       <div className="map-layout"><React.Suspense fallback={<div className="empty-state">Loading map…</div>}><DestinationMap items={items} selected={selected} onSelect={setSelected}/></React.Suspense>
-        <div className="map-list">{items.map(d => <div className={'map-item ' + (selected?.id === d.id ? 'active' : '')} key={d.id}><button onClick={() => setSelected(d)}><img src={d.image} alt=""/><span><strong>{d.name}</strong><small>{d.country}</small></span></button><Link to={'/destination/' + d.id} aria-label={'View ' + d.name}><ChevronRight size={18}/></Link></div>)}</div>
+        <div className="map-list">{items.map(d => <div className={'map-item ' + (selected?.id === d.id ? 'active' : '')} key={d.id}><button onClick={() => setSelected(d)}><img src={d.image} width="46" height="39" alt=""/><span><strong>{d.name}</strong><small>{d.country}</small></span></button><Link to={'/destination/' + d.id} aria-label={'View ' + d.name}><ChevronRight size={18}/></Link></div>)}</div>
       </div>}
   </main>;
 }
@@ -199,7 +204,7 @@ function BookingWizard({ d }) {
         <div className="wizard-actions"><button className="outline-btn" disabled={form.step === 0} onClick={() => update('step',form.step-1)}><ArrowLeft size={17}/>{t('Back')}</button>
           <button className="primary" onClick={next}>{t(form.step === 2 ? 'Confirm demo booking' : 'Continue')}<ArrowRight size={17}/></button></div>
       </section>
-      <aside className="booking-card"><img className="summary-image" src={d.image} alt=""/><h2>{d.name}</h2><p className="muted">{d.country} · {d.days} days</p>
+      <aside className="booking-card"><img className="summary-image" src={d.image} width={d.imageWidth} height={d.imageHeight} alt=""/><h2>{d.name}</h2><p className="muted">{d.country} · {d.days} days</p>
         <div className="review-lines"><span>Base package <b>{money(d.price * form.guests)}</b></span>{form.flight === 'Comfort' && <span>Flight upgrade <b>{money(180 * form.guests)}</b></span>}{form.hotel === 'Premium' && <span>Hotel upgrade <b>{money(240 * form.guests)}</b></span>}</div>
         <div className="total">{t('Total')} <strong>{money(price)}</strong></div><p className="muted">For {form.guests} travelers</p></aside>
     </div>
@@ -221,7 +226,7 @@ function Trips() {
     {tab === 'Bookings' ? bookings.length ? <div className="booking-list">{bookings.map(b => {
       const d = destinations.find(x => x.id === b.destinationId);
       if (!d) return null;
-      return <article className="panel booking-row" key={b.id}><img src={d.image} alt=""/><div><span className="status-badge">Confirmed</span><h2>{d.name}</h2><p>{b.start} · {b.guests} travelers · {b.id}</p><strong>{money(b.total)}</strong></div>
+      return <article className="panel booking-row" key={b.id}><img src={d.image} width={d.imageWidth} height={d.imageHeight} alt="" loading="lazy"/><div><span className="status-badge">Confirmed</span><h2>{d.name}</h2><p>{b.start} · {b.guests} travelers · {b.id}</p><strong>{money(b.total)}</strong></div>
         <div className="cancel-area">{cancel === b.id ? <><button className="text-btn" onClick={() => { cancelBooking(b.id); setCancel(null); }}>Confirm cancellation</button><button className="outline-btn" onClick={() => setCancel(null)}>Keep trip</button></> :
           <button className="outline-btn" onClick={() => setCancel(b.id)}><Trash2 size={16}/>Cancel</button>}</div></article>;
     })}</div> : <div className="empty-state"><Ticket/><h2>No bookings yet</h2><p>Explore destinations and book your first demo trip.</p><Link className="primary" to="/explore">Explore destinations <ArrowRight size={17}/></Link></div> :
@@ -255,7 +260,7 @@ function App() {
   useEffect(() => { document.documentElement.lang = language; }, [language]);
   return <Translation.Provider value={t}><div className={'app ' + (dark ? 'dark' : '')}>
     <a href="#main-content" className="skip-link">Skip to content</a>
-    <Header/><div id="main-content"><AppRoutes/></div>
+    <Header/><div id="main-content" tabIndex={-1}><AppRoutes/></div>
     <footer className="site-footer"><div className="page-width"><span>TravelMate</span><small>Thoughtfully planned journeys · Demo experience</small><Link to="/explore">Explore destinations <ArrowRight size={15}/></Link></div></footer>
   </div></Translation.Provider>;
 }
